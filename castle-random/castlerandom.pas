@@ -33,23 +33,30 @@ type
       Parameter RandomSeed value 0 indicates to use a random seed
       (derived from current time and some other paramteres). }
     constructor Create(RandomSeed: LongWord = 0);
+
     { Initializes current seed. The seed must be a non-zero integer.
       Provide Zero value to initialize random seed based on
       current time (CPU ticks) and some other paramteres.
       This procedure is thread-safe, you'll get different random seeds
       even if initialization happens absolutely simultaneously. }
     procedure Initialize(RandomSeed: LongWord = 0);
+
     { Returns random float value in the 0..1 range. }
     function Random: Single; overload;
+
     { Returns random integer number in the 0..N-1 range. }
     function Random(N: LongInt): LongInt; overload;
+
     { A relatively slow procedure to get a 64 bit integer random number. }
     function RandomInt64(N: Int64): Int64;
+
     { A simple Yes/No function that with 50% chance returns true or false.
       Something like flipping a coin... }
     function RandomBoolean: Boolean;
+
     { Randomly provides "-1", "0" or "1" with equal chances. }
     function RandomSign: LongInt;
+
     { Returns a random number in 1 .. High(LongWord) range. }
     function Random32bit: LongWord;
   private
